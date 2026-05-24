@@ -1,0 +1,15 @@
+{
+  "name": "neformaly-sssr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Статический сайт о неформальных движениях в СССР",
+  "scripts": {
+    "start": "serve -s . -l ${PORT:-10000}"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}
