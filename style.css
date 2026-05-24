@@ -203,6 +203,8 @@ h3 {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 14px;
+  position: relative;
+  z-index: 2;
 }
 
 .site-nav a {
@@ -1138,36 +1140,52 @@ h3 {
 }
 
 @media (max-width: 720px) {
+  /* Меню всегда видно: на телефоне ссылки скрывались в «гамбургере» */
   .nav-toggle {
-    display: block;
+    display: none;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    align-items: center;
+    height: auto;
+    min-height: var(--header-h);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    gap: 8px;
   }
 
   .site-nav {
-    position: fixed;
-    top: var(--header-h);
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 16px;
-    background: #14110f;
-    border-bottom: 1px solid var(--line);
-    transform: translateY(-120%);
-    opacity: 0;
-    visibility: hidden;
-    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+    position: static;
+    flex: 1 1 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0 2px;
+    background: transparent;
+    border-bottom: none;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
   }
 
   .site-nav.is-open {
-    transform: translateY(0);
+    transform: none;
     opacity: 1;
     visibility: visible;
   }
 
   .site-nav a {
-    padding: 12px 8px;
-    border-bottom: 1px solid var(--line);
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 10px;
+    border-bottom: 2px solid transparent;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
   }
 
   .intro-grid,
@@ -1278,12 +1296,15 @@ h3 {
 }
 
 .btn-more {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: fit-content;
   padding: 11px 20px;
+  cursor: pointer;
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 600;
@@ -1602,10 +1623,12 @@ h3 {
   padding: 18px;
   background: rgba(0, 0, 0, 0.92);
   backdrop-filter: blur(10px);
+  pointer-events: none;
 }
 
 .lightbox-modal.is-open {
   display: flex;
+  pointer-events: auto;
 }
 
 .lightbox-modal__content {

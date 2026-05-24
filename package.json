@@ -4,7 +4,7 @@
   "private": true,
   "description": "Статический сайт о неформальных движениях в СССР",
   "scripts": {
-    "start": "serve -s . -l ${PORT:-10000}"
+    "start": "serve . -l ${PORT:-10000}"
   },
   "engines": {
     "node": ">=18"
